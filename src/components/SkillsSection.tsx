@@ -30,13 +30,13 @@ export default function SkillsSection() {
   ];
 
   return (
-    <section id="photo-skills" className="py-8 border-t border-neutral-900/60 scroll-mt-24">
+    <section id="photo-skills" className="py-8 scroll-mt-24">
       <div className="space-y-6">
         <div>
-          <span className="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.25em] block mb-1">
+          <span className="font-mono text-[9px] text-ink-3 uppercase tracking-[0.25em] block mb-1">
             CREATIVE TOOLKIT & INFRASTRUCTURE
           </span>
-          <h2 className="font-display text-2xl font-black text-white uppercase tracking-tight">
+          <h2 className="font-display text-[clamp(40px,5vw,84px)] leading-[0.9] text-ink uppercase">
             Skills & Software
           </h2>
         </div>
@@ -45,10 +45,10 @@ export default function SkillsSection() {
           {photoSkills.map((skill, index) => (
             <div
               key={index}
-              className={`flex items-center gap-4 p-4 rounded-xl bg-[#09090c] border border-neutral-900/80 transition-all duration-300 hover:scale-[1.01] hover:bg-[#0c0c11] shadow-lg ${skill.borderColor}`}
+              className={`flex items-center gap-4 p-4 rounded-xl bg-card border border-line transition-all duration-300 hover:scale-[1.01] hover:bg-well shadow-lg ${skill.borderColor}`}
             >
               {/* Left Side: Logo Container */}
-              <div className="w-16 h-16 rounded-lg flex items-center justify-center shrink-0 bg-neutral-950 p-1 shadow-inner">
+              <div className="w-16 h-16 rounded-lg flex items-center justify-center shrink-0 bg-well p-1 shadow-inner">
                 <img 
                   src={skill.logoUrl} 
                   alt={skill.name} 
@@ -58,10 +58,10 @@ export default function SkillsSection() {
 
               {/* Right Side: Skill Info */}
               <div className="space-y-0.5 overflow-hidden">
-                <h4 className="text-[13px] font-bold text-white tracking-wide uppercase truncate">
+                <h4 className="text-[13px] font-bold text-ink tracking-wide uppercase truncate">
                   {skill.name}
                 </h4>
-                <p className="text-[10px] text-neutral-400 leading-tight">
+                <p className="text-[10px] text-ink-2 leading-tight">
                   {skill.category}
                 </p>
               </div>

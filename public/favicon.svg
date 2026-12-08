@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <circle cx="50" cy="50" r="48" fill="#e30613" />
-  <text x="50" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Impact', sans-serif" font-weight="900" font-size="28" fill="#ffffff" text-anchor="middle" letter-spacing="-0.5" transform="skewX(-8)" transform-origin="50 50">yash</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- YP monogram; letters are paths so the icon doesn't depend on installed fonts -->
+  <style>
+    .bg { fill: #13120f; }
+    .fg { fill: #f2f0e9; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #f2f0e9; }
+      .fg { fill: #13120f; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="15" />
+  <path class="fg" d="M10.5 15H17.6L20.9 27.2L24.2 15H31.3L24.3 34.6V49H17.5V34.6Z" />
+  <path class="fg" fill-rule="evenodd" d="M34.2 15H45.4C50.9 15 53.6 18.4 53.6 24.3C53.6 30.2 50.9 33.6 45.4 33.6H41V49H34.2ZM41 21V27.6H44.3C46.1 27.6 46.8 26.5 46.8 24.3C46.8 22.1 46.1 21 44.3 21Z" />
 </svg>

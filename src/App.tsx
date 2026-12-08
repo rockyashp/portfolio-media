@@ -1,203 +1,172 @@
-import { useState } from 'react';
-import { PhotoItem } from './types';
-import LoopingGallery from './components/LoopingGallery';
-import SkillsSection from './components/SkillsSection';
-import ExperienceSection from './components/ExperienceSection';
-import PlainColorGallery from './components/PlainColorGallery';
-import Lightbox from './components/Lightbox';
+import { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { Instagram, Moon, Sun } from 'lucide-react';
+import { portfolioPhotos } from './data';
+import Clothesline from './components/Clothesline';
+import GalleryView from './components/GalleryView';
+import WorkView from './components/WorkView';
+import AboutView, { Reveal } from './components/AboutView';
 import InquiryCard from './components/InquiryCard';
-import FilmGrain from './components/FilmGrain';
-import { Camera, Mail, BookOpen, UserCheck, Instagram } from 'lucide-react';
-import { AnimatePresence } from 'motion/react';
+import { HeadlineReveal } from './components/HeadlineReveal';
+
+const EASE = [0.22, 0.8, 0.25, 1] as const;
+const VIEWS = ['main', 'work', 'gallery', 'about', 'contact'] as const;
+type View = (typeof VIEWS)[number];
+const HERO_COUNT = 11;
+
+const readHash = (): View => {
+  const v = location.hash.replace(/^#\/?/, '') as View;
+  return VIEWS.includes(v) ? v : 'main';
+};
+
+function useTheme() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+  }, [dark]);
+  const toggle = () => setDark((d) => {
+    // saved only on an explicit toggle, so visitors who never touch it keep following their OS
+    try { localStorage.setItem('theme', d ? 'light' : 'dark'); } catch { /* private mode */ }
+    return !d;
+  });
+  return [dark, toggle] as const;
+}
 
 export default function App() {
-  // 1. Manage current view ('home' or 'gallery')
-  const [viewMode, setViewMode] = useState<'home' | 'gallery'>('home');
-  // 2. Manage Lightbox selection
-  const [selectedPhoto, setSelectedPhoto] = useState<PhotoItem | null>(null);
+  const [view, setView] = useState<View>(readHash);
+  const [dark, toggleTheme] = useTheme();
+  const [heroIndex, setHeroIndex] = useState(0);
+
+  useEffect(() => {
+    const onHash = () => setView(readHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  useEffect(() => { window.scrollTo(0, 0); }, [view]);
+
+  // Landscape frames read best on the line; fill with the rest if there aren't enough.
+  const hero = useMemo(() => {
+    const land = portfolioPhotos.filter((p) => (p.width ?? 0) > (p.height ?? 0));
+    const rest = portfolioPhotos.filter((p) => !land.includes(p));
+    return [...land, ...rest].slice(0, HERO_COUNT);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#060608] text-neutral-300 relative selection:bg-leica-red selection:text-white pb-24">
-      {/* Dynamic Film Grain System */}
-      <FilmGrain iso={400} />
-
-      {/* 1. HEADER SECTION (Leica Minimalist Aesthetic) */}
-      <header className="border-b border-neutral-900/60 sticky top-0 bg-[#060608]/90 backdrop-blur-md z-40 transition-all duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-          
-          {/* Custom Red-Dot "yash" Emblem */}
-          <div 
-            onClick={() => setViewMode('home')}
-            className="flex items-center gap-3 cursor-pointer group"
-          >
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-leica-red hover:bg-leica-darkred transition-colors duration-300 flex items-center justify-center shadow-lg relative transform group-hover:scale-102 duration-300">
-              <span className="font-display font-black text-white text-[13px] sm:text-[15px] italic tracking-tight uppercase select-none transform -skew-x-6">
-                yash
-              </span>
-            </div>
-            
-            <div className="leading-none">
-              <h1 className="font-display text-xs sm:text-sm font-semibold text-white tracking-widest uppercase group-hover:text-white transition-colors">
-                Yash's Portfolio
-              </h1>
-            </div>
-          </div>
-
-          {/* Action Anchors */}
-          <div className="flex items-center gap-4">
-            <a
-              href="https://www.instagram.com/me_n_yashp/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-400 hover:text-white transition-colors duration-200 flex items-center gap-1.5"
-              title="Instagram"
-            >
-              <Instagram className="w-4 h-4 text-neutral-450 hover:text-white transition-colors duration-200" />
-            </a>
-            <button 
-              onClick={() => setViewMode('gallery')}
-              className={`font-mono text-[10px] uppercase tracking-widest transition-colors duration-200 cursor-pointer ${viewMode === 'gallery' ? 'text-leica-red font-bold' : 'text-neutral-400 hover:text-white'}`}
-            >
-              Gallery
-            </button>
-            <a 
-              href="#contact-form" 
-              onClick={() => setViewMode('home')}
-              className="bg-[#111115] hover:bg-neutral-900 text-white font-mono text-[10px] uppercase tracking-widest px-3 py-1.5 sm:px-4 sm:py-2 rounded border border-neutral-800 hover:border-neutral-700 transition-all duration-200 flex items-center gap-1.5"
-            >
-              <Mail className="w-3 h-3 text-leica-red" />
-              Inquire
-            </a>
-          </div>
-        </div>
-      </header>
-
-      {/* 2. BODY CONTENT CONTAINER */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-16">
-        
-        {viewMode === 'home' ? (
-          <>
-            {/* Intro bio section with high-contrast portrait of Yash */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center bg-[#070709]/40 border border-neutral-900 rounded-2xl p-6 sm:p-8">
-              <div className="md:col-span-7 space-y-5">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-leica-red font-bold flex items-center gap-1.5">
-                  <Camera className="w-3.5 h-3.5" />
-                  Visual Philosophy
-                </span>
-                <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight uppercase">
-                  Hello<br />
-                  <b>I am Yash.</b>
-                </h2>
-                <p className="text-sm sm:text-base text-neutral-400 leading-relaxed font-light">
-                  I am Yash, a fine-art photographer exploring the interplay of severe shadows, brutalist geometries, and spontaneous human interactions. Embracing the constraints of manual rangefinder optics, my work serves as an archival check on urban transience. Explore the interactive visual stream, or enter the full colored photo gallery.
-                </p>
-                
-                {/* Visual Specs / Photographer Profile HUD */}
-                
+    <MotionConfig reducedMotion="user">
+    <div className="min-h-screen bg-bg text-ink">
+      <AnimatePresence mode="wait">
+        <motion.main
+          key={view}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0, transition: { duration: 0.35, ease: EASE } }}
+          transition={{ duration: 0.7, ease: EASE }}
+        >
+          {view === 'main' && (
+            <div className="fixed inset-0 overflow-hidden">
+              <Clothesline photos={hero} onIndexChange={setHeroIndex} />
+              <div className="absolute left-5 top-20 sm:left-[80px] sm:top-[104px] pointer-events-none z-[2100]">
+                <HeadlineReveal text="Yash Patil" size="clamp(56px,8.4vw,170px)" />
+                <div className="mt-5 sm:mt-6 h-px w-10 bg-line" />
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.9, ease: EASE, delay: 0.55 }}
+                  className="mt-3 sm:mt-4 max-w-[380px]"
+                >
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Freelance</p>
+                  <p className="mt-2 text-[clamp(20px,1.6vw,28px)] leading-tight">Photographer, videographer &amp; cinematographer.</p>
+                  <p className="mt-3 text-[13px] leading-[1.6] text-ink-2 hidden sm:block">
+                    Portraits, events, sports and candid moments, told in stills and in motion. Available for shoots, coverage and films.
+                  </p>
+                  <p className="mt-3 text-[13px] leading-[1.6] text-ink-3 hidden sm:block">
+                    Scroll or drag the line, click a print to look closer.
+                  </p>
+                </motion.div>
               </div>
-              
-              <div className="md:col-span-5 flex justify-center">
-                <div className="relative w-full max-w-[280px] aspect-[3/4] rounded-xl overflow-hidden border border-neutral-800 bg-[#0c0c0f] shadow-2xl group">
-                  <img 
-                    src="/images/yash_portrait_1783008963693.jpg" 
-                    alt="Yash Patil Portrait" 
-                    className="w-full h-full object-cover grayscale contrast-115 transition-transform duration-500 group-hover:scale-103"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
-                  <div className="absolute bottom-4 inset-x-0 text-center font-mono">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider mt-0.5">
-                      Yash Patil
-                    </h3>
-                  </div>
-                </div>
+              <div className="pill absolute right-5 top-5 sm:right-[60px] sm:top-[34px] h-10 px-4 text-[11px] tabular-nums z-[2100]">
+                {String(heroIndex + 1).padStart(2, '0')} — {String(hero.length).padStart(2, '0')}
               </div>
             </div>
-
-            {/* SECTION: PROFESSIONAL PHOTOGRAPHY SKILLS & GEAR */}
-            <SkillsSection />
-
-            {/* SECTION 1: THE WORKS LOOPING GALLERY */}
-            <section id="selected-works" className="pt-2">
-              <div className="space-y-1 mb-6">
-                <span className="font-mono text-[10px] text-leica-red font-bold uppercase tracking-widest flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-leica-red animate-ping" />
-                  Continuous Photographic Stream
-                </span>
-                <h2 className="font-display text-2xl font-bold text-white uppercase tracking-tight">
-                  Gallery Preview
-                </h2>
-              </div>
-              <LoopingGallery onViewWorkClick={() => setViewMode('gallery')} />
-            </section>
-
-            {/* SECTION: EXPERIENCE & WORK TIMELINE */}
-            <ExperienceSection />
-
-            {/* SECTION 3: INQUIRY CARD */}
-            <section id="contact-form" className="pt-8 border-t border-neutral-900/60 max-w-4xl mx-auto space-y-8">
-              <div className="text-center space-y-2">
-                <span className="font-mono text-[9px] uppercase tracking-widest text-leica-red font-bold">
-                  Bookings & Print Inquiries
-                </span>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-white uppercase">
-                  Inquiry Booking Slip
-                </h2>
-                <p className="text-xs text-neutral-400 max-w-md mx-auto leading-relaxed">
+          )}
+          {view === 'gallery' && <GalleryView photos={portfolioPhotos} />}
+          {view === 'work' && <WorkView />}
+          {view === 'about' && <AboutView />}
+          {view === 'contact' && (
+            <div className="px-5 sm:px-[60px] pt-24 sm:pt-[120px] pb-40 max-w-[1400px] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,576px)] gap-14 lg:gap-16 items-start">
+              <div>
+              <HeadlineReveal text="Contact" />
+              <div className="mt-7 h-px w-10 bg-line" />
+              <Reveal delay={0.3}>
+                <p className="mt-6 max-w-[460px] text-[15px] leading-[1.7] text-ink-2 font-light">
                   Send a message to inquire about prints, organize photoshoot sessions, or collaborate on architectural/creative projects.
                 </p>
+                <a
+                  href="https://www.instagram.com/me_n_yashp/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink hover:text-ink-3 transition-colors"
+                >
+                  <Instagram className="w-4 h-4" /> @me_n_yashp
+                </a>
+              </Reveal>
               </div>
-
-              <InquiryCard />
-            </section>
-          </>
-        ) : (
-          <PlainColorGallery 
-            onSelectPhoto={setSelectedPhoto} 
-            onBackToHome={() => setViewMode('home')} 
-          />
-        )}
-
-      </main>
-
-      {/* 3. LIGHTBOX SYSTEM FOR EXIF REVIEW */}
-      <AnimatePresence>
-        {selectedPhoto && (
-          <Lightbox 
-            photo={selectedPhoto} 
-            onClose={() => setSelectedPhoto(null)}
-            onSelectPhoto={setSelectedPhoto}
-          />
-        )}
+              {/* form sits beside the heading on wide screens, below it on narrow ones */}
+              <div className="lg:pt-3"><Reveal delay={0.4}><InquiryCard /></Reveal></div>
+            </div>
+          )}
+        </motion.main>
       </AnimatePresence>
 
-      {/* 4. FOOTER */}
-      <footer className="mt-20 pt-10 border-t border-neutral-900/60 font-mono text-[10px] text-neutral-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-          
-          <div className="space-y-1">
-            <span className="block text-white font-medium">YASH PHOTOGRAPHY</span>
-            <p className="text-[9px] text-neutral-600">
-              © 2026 YASH. ALL PHOTOGRAPHS COPYRIGHT INDIVIDUALLY REGISTERED.
-            </p>
-          </div>
+      {/* chrome: logo, nav, theme — fixed over every view */}
+      <motion.a
+        href="#/main"
+        className="pill fixed left-5 top-5 sm:left-[60px] sm:top-[34px] h-10 px-4 text-[13px] font-medium z-[3000]"
+        initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
+      >
+        Yash Patil
+      </motion.a>
 
-          <div className="flex gap-6">
-            <a
-              href="https://www.instagram.com/me_n_yashp/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-neutral-500 hover:text-white transition-colors duration-200"
+      <motion.nav
+        aria-label="Main"
+        className="pill fixed left-1/2 bottom-5 sm:bottom-[34px] p-1 z-[3000] text-[10px] sm:text-[11px]"
+        initial={{ opacity: 0, y: 30, x: '-50%' }} animate={{ opacity: 1, y: 0, x: '-50%' }} transition={{ duration: 0.9, ease: EASE, delay: 0.6 }}
+      >
+        {VIEWS.map((v) => (
+          <a
+            key={v}
+            href={`#/${v}`}
+            aria-current={view === v ? 'page' : undefined}
+            className={`relative h-9 px-3 sm:px-4 inline-flex items-center rounded-full transition-colors duration-300 ${view === v ? 'text-bg font-semibold' : 'text-ink hover:text-ink-3'}`}
+          >
+            {view === v && (
+              <motion.span layoutId="nav-active" className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', bounce: 0.18, duration: 0.6 }} />
+            )}
+            <span className="relative">{v}</span>
+          </a>
+        ))}
+      </motion.nav>
+
+      <motion.button
+        onClick={toggleTheme}
+        aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+        className="pill fixed left-5 bottom-20 sm:left-[60px] sm:bottom-[34px] h-11 pl-1.5 pr-4 gap-2.5 text-[11px] z-[3000] cursor-pointer"
+        initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.75 }}
+      >
+        <span className="w-8 h-8 rounded-full bg-ink text-bg grid place-items-center overflow-hidden">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={dark ? 'moon' : 'sun'}
+              initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}
+              transition={{ duration: 0.3, ease: EASE }}
             >
-              <Instagram className="w-3.5 h-3.5 text-neutral-600" />
-              <span>INSTAGRAM</span>
-            </a>
-          </div>
-
-
-
-        </div>
-      </footer>
+              {dark ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+            </motion.span>
+          </AnimatePresence>
+        </span>
+        {dark ? 'Dark' : 'Light'}
+      </motion.button>
     </div>
+    </MotionConfig>
   );
 }

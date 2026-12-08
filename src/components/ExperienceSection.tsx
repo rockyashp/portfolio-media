@@ -46,7 +46,7 @@ export default function ExperienceSection() {
     },
     {
       year: "2025 — PRESENT",
-      role: "VCC Media Core",
+      role: "VCC Media Lead",
       organization: "Vidyalankar Institute of Technology",
       location: "Mumbai, India",
       description: "Directing event coverage, live visual streaming systems, and promotional media teasers for student community initiatives.",
@@ -55,21 +55,21 @@ export default function ExperienceSection() {
   ];
 
   return (
-    <section id="professional-journey" className="py-8 border-t border-neutral-900/60 scroll-mt-24">
+    <section id="professional-journey" className="py-8 scroll-mt-24">
       <div className="space-y-12">
         
         {/* Header Block */}
         <div>
-          <span className="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.25em] block mb-1">
+          <span className="font-mono text-[9px] text-ink-3 uppercase tracking-[0.25em] block mb-1">
             RECORDED TIMELINE & EXPOSURES
           </span>
-          <h2 className="font-display text-2xl font-black text-white uppercase tracking-tight">
+          <h2 className="font-display text-[clamp(40px,5vw,84px)] leading-[0.9] text-ink uppercase">
             Experience & Roles
           </h2>
         </div>
 
         {/* Timeline Layout */}
-        <div className="relative border-l border-neutral-900 ml-3 md:ml-32 space-y-12 pb-4">
+        <div className="relative border-l border-line ml-3 md:ml-32 space-y-12 pb-4">
           {experiences.map((exp, idx) => {
             // Get icon based on type
             const getIcon = () => {
@@ -87,38 +87,38 @@ export default function ExperienceSection() {
               <div key={idx} className="relative pl-6 md:pl-10 group">
                 
                 {/* Year tag positioned on the left for desktop, top for mobile */}
-                <div className="md:absolute md:right-full md:mr-10 md:top-1 font-mono text-[10px] text-neutral-500 font-bold tracking-widest uppercase mb-2 md:mb-0 select-none">
+                <div className="md:absolute md:right-full md:mr-10 md:top-1 font-mono text-[10px] text-ink-3 font-bold tracking-widest uppercase mb-2 md:mb-0 select-none">
                   {exp.year}
                 </div>
 
                 {/* Timeline node circle with icon */}
-                <div className="absolute -left-[17px] top-0.5 md:top-1 w-8 h-8 rounded-full bg-[#0a0a0d] border border-neutral-800 flex items-center justify-center group-hover:border-neutral-500 transition-colors duration-300 shadow-lg z-10">
+                <div className="absolute -left-[17px] top-0.5 md:top-1 w-8 h-8 rounded-full bg-card border border-line flex items-center justify-center group-hover:border-ink-3 transition-colors duration-300 shadow-lg z-10">
                   {getIcon()}
                 </div>
 
                 {/* Inner Content Card */}
-                <div className="bg-[#070709]/40 border border-neutral-900 hover:border-neutral-800/80 rounded-xl p-5 md:p-6 transition-all duration-300 hover:bg-[#09090d]/60 space-y-3 shadow-xl">
+                <div className="bg-card border border-line hover:border-ink-3 rounded-xl p-5 md:p-6 transition-all duration-300 hover:bg-well space-y-3 shadow-xl">
                   
                   {/* Card Title & Meta Info */}
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
                     <div>
-                      <h4 className="text-sm md:text-base font-bold text-white uppercase tracking-wide">
+                      <h4 className="text-sm md:text-base font-bold text-ink uppercase tracking-wide">
                         {exp.role}
                       </h4>
-                      <p className="text-xs text-neutral-400 font-medium mt-0.5">
+                      <p className="text-xs text-ink-2 font-medium mt-0.5">
                         {exp.organization}
                       </p>
                     </div>
 
                     {/* Location Badge */}
-                    <span className="inline-flex items-center gap-1 font-mono text-[9px] text-neutral-500 bg-neutral-950 px-2 py-1 rounded border border-neutral-900 shrink-0 self-start">
-                      <MapPin className="w-3 h-3 text-neutral-600" />
+                    <span className="inline-flex items-center gap-1 font-mono text-[9px] text-ink-3 bg-well px-2 py-1 rounded border border-line shrink-0 self-start">
+                      <MapPin className="w-3 h-3 text-ink-3" />
                       {exp.location}
                     </span>
                   </div>
 
                   {/* Body description */}
-                  <p className="text-xs md:text-sm text-neutral-400 font-light leading-relaxed">
+                  <p className="text-xs md:text-sm text-ink-2 font-light leading-relaxed">
                     {exp.description}
                   </p>
 

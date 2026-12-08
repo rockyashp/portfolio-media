@@ -92,30 +92,30 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
   };
 
   return (
-    <div className="relative max-w-xl mx-auto">
+    <div className="relative max-w-xl">
       {/* 1. Hanging Clip Accent */}
-      <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-12 h-6 bg-neutral-900 border border-neutral-800 rounded-t-md border-b-0 flex items-center justify-center z-10">
-        <div className="w-4 h-4 rounded-full bg-[#e30613] border border-neutral-950" />
+      <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-12 h-6 bg-well border border-line rounded-t-md border-b-0 flex items-center justify-center z-10">
+        <div className="w-4 h-4 rounded-full bg-[#e30613] border border-line" />
       </div>
 
       <div className="pt-3">
         {/* Main Paper-styled Container */}
-        <div className="bg-[#0b0b0e] border border-neutral-900 rounded-lg p-6 md:p-8 font-mono text-xs text-neutral-400 relative overflow-hidden shadow-2xl">
+        <div className="bg-card border border-line rounded-lg p-6 md:p-8 font-mono text-xs text-ink-2 relative overflow-hidden shadow-2xl">
           
           {/* Tear Margins (visual zig-zag edge at bottom) */}
-          <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-t from-neutral-950 to-transparent flex overflow-hidden">
+          <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-t from-bg to-transparent flex overflow-hidden">
             {Array.from({ length: 30 }).map((_, i) => (
               <div 
                 key={i} 
-                className="w-4 h-4 shrink-0 bg-neutral-950 rotate-45 transform translate-y-2 border-t border-l border-neutral-900" 
+                className="w-4 h-4 shrink-0 bg-well rotate-45 transform translate-y-2 border-t border-l border-line" 
               />
             ))}
           </div>
 
           {/* Header Receipt Information */}
-          <div className="border-b border-dashed border-neutral-800 pb-5 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <div className="border-b border-dashed border-line pb-5 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div>
-              <h3 className="text-white text-sm font-semibold tracking-wide uppercase">
+              <h3 className="text-ink text-sm font-semibold tracking-wide uppercase">
                 Collaboration Inquiry:
               </h3>
             </div>
@@ -128,35 +128,35 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
               {/* Row 1: Name and Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="block text-[10px] uppercase font-bold text-neutral-300">
+                  <label className="block text-[10px] uppercase font-bold text-ink-2">
                     Client Name *
                   </label>
                   <div className="relative">
-                    <User className="absolute left-3 top-2.5 w-4 h-4 text-neutral-600" />
+                    <User className="absolute left-3 top-2.5 w-4 h-4 text-ink-3" />
                     <input
                       type="text"
                       required
                       placeholder=""
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full bg-[#050507] border border-neutral-900 rounded px-3 py-2 pl-9 text-white focus:border-leica-red focus:outline-none transition-colors duration-200"
+                      className="w-full bg-bg border border-line rounded px-3 py-2 pl-9 text-ink focus:border-leica-red focus:outline-none transition-colors duration-200"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[10px] uppercase font-bold text-neutral-300">
+                  <label className="block text-[10px] uppercase font-bold text-ink-2">
                     Contact Email *
                   </label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-2.5 w-4 h-4 text-neutral-600" />
+                    <Mail className="absolute left-3 top-2.5 w-4 h-4 text-ink-3" />
                     <input
                       type="email"
                       required
                       placeholder=""
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-[#050507] border border-neutral-900 rounded px-3 py-2 pl-9 text-white focus:border-leica-red focus:outline-none transition-colors duration-200"
+                      className="w-full bg-bg border border-line rounded px-3 py-2 pl-9 text-ink focus:border-leica-red focus:outline-none transition-colors duration-200"
                     />
                   </div>
                 </div>
@@ -165,13 +165,13 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
               {/* Row 2: Category Select and Booking Date */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="block text-[10px] uppercase font-bold text-neutral-300">
+                  <label className="block text-[10px] uppercase font-bold text-ink-2">
                     Shoot Category
                   </label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full bg-[#050507] border border-neutral-900 rounded px-3 py-2 text-white focus:border-leica-red focus:outline-none transition-colors duration-200"
+                    className="w-full bg-bg border border-line rounded px-3 py-2 text-ink focus:border-leica-red focus:outline-none transition-colors duration-200"
                   >
                     <option value="Portraits">Portraits</option>
                     <option value="Landscapes">Landscapes</option>
@@ -182,17 +182,17 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[10px] uppercase font-bold text-neutral-300">
+                  <label className="block text-[10px] uppercase font-bold text-ink-2">
                     Target Shoot Date
                   </label>
                   <div className="relative">
-                    <Calendar className="absolute left-3 top-2.5 w-4 h-4 text-neutral-600" />
+                    <Calendar className="absolute left-3 top-2.5 w-4 h-4 text-ink-3" />
                     <input
                       type="date"
                       value={formData.date}
                       onChange={handleDateChange}
-                      className={`w-full bg-[#050507] border rounded px-3 py-2 pl-9 text-white focus:outline-none transition-colors duration-200 ${
-                        dateError ? 'border-leica-red focus:border-leica-red' : 'border-neutral-900 focus:border-leica-red'
+                      className={`w-full bg-bg border rounded px-3 py-2 pl-9 text-ink focus:outline-none transition-colors duration-200 ${
+                        dateError ? 'border-leica-red focus:border-leica-red' : 'border-line focus:border-leica-red'
                       }`}
                     />
                   </div>
@@ -206,18 +206,18 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
 
               {/* Message Details */}
               <div className="space-y-1">
-                <label className="block text-[10px] uppercase font-bold text-neutral-300">
+                <label className="block text-[10px] uppercase font-bold text-ink-2">
                   Chemical Booking / Project Details *
                 </label>
                 <div className="relative">
-                  <MessageSquare className="absolute left-3 top-2.5 w-4 h-4 text-neutral-600" />
+                  <MessageSquare className="absolute left-3 top-2.5 w-4 h-4 text-ink-3" />
                   <textarea
                     required
                     rows={4}
                     placeholder="Describe your creative project vision or specific print requests..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full bg-[#050507] border border-neutral-900 rounded px-3 py-2 pl-9 text-white focus:border-leica-red focus:outline-none transition-colors duration-200 resize-none"
+                    className="w-full bg-bg border border-line rounded px-3 py-2 pl-9 text-ink focus:border-leica-red focus:outline-none transition-colors duration-200 resize-none"
                   />
                 </div>
               </div>
@@ -225,7 +225,7 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
               {/* Submit Laboratory Order Button */}
               <button
                 type="submit"
-                className="w-full bg-neutral-900 hover:bg-leica-red text-white hover:text-white border border-neutral-800 hover:border-leica-red rounded py-3 mt-4 flex items-center justify-center gap-2 font-mono uppercase tracking-widest font-semibold transition-all duration-300"
+                className="w-full bg-well hover:bg-leica-red text-ink hover:text-white border border-line hover:border-leica-red rounded py-3 mt-4 flex items-center justify-center gap-2 font-mono uppercase tracking-widest font-semibold transition-all duration-300"
               >
                 <ClipboardCheck className="w-4 h-4" />
                 Submit
@@ -247,36 +247,36 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
                 <span className="text-[8px] font-mono font-medium tracking-normal mt-0.5">{receiptNumber}</span>
               </motion.div>
 
-              <div className="w-12 h-12 rounded-full bg-neutral-950 flex items-center justify-center border border-emerald-500/30">
+              <div className="w-12 h-12 rounded-full bg-well flex items-center justify-center border border-emerald-500/30">
                 <CheckCircle className="w-6 h-6 text-emerald-500 animate-pulse" />
               </div>
 
               <div className="space-y-2 max-w-sm">
-                <h4 className="text-white font-bold uppercase tracking-wider text-sm">
+                <h4 className="text-ink font-bold uppercase tracking-wider text-sm">
                   Inquiry Submitted Successfully
                 </h4>
-                <p className="text-xs text-neutral-400 leading-relaxed">
+                <p className="text-xs text-ink-2 leading-relaxed">
                   Your inquiry has been received. We will get back to you via <strong>{formData.email}</strong> shortly.
                 </p>
               </div>
 
               {/* Receipt Summary Grid */}
-              <div className="bg-neutral-950 border border-neutral-900 rounded p-4 text-left w-full space-y-2 text-[10px]">
+              <div className="bg-well border border-line rounded p-4 text-left w-full space-y-2 text-[10px]">
                 <div className="flex justify-between">
-                  <span className="text-neutral-500">CLIENT ORDER:</span>
-                  <span className="text-white font-medium">{formData.name}</span>
+                  <span className="text-ink-3">CLIENT ORDER:</span>
+                  <span className="text-ink font-medium">{formData.name}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-500">CATEGORY:</span>
-                  <span className="text-white font-medium">{formData.category}</span>
+                  <span className="text-ink-3">CATEGORY:</span>
+                  <span className="text-ink font-medium">{formData.category}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-500">TARGET DATE:</span>
-                  <span className="text-white font-medium">{formData.date || 'PENDING CALIBRATION'}</span>
+                  <span className="text-ink-3">TARGET DATE:</span>
+                  <span className="text-ink font-medium">{formData.date || 'PENDING CALIBRATION'}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-neutral-500">SERIAL BLOCK:</span>
-                  <span className="text-neutral-400">{receiptNumber}</span>
+                  <span className="text-ink-3">SERIAL BLOCK:</span>
+                  <span className="text-ink-2">{receiptNumber}</span>
                 </div>
               </div>
 
@@ -284,7 +284,7 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
               <div className="flex gap-3 w-full">
                 <button
                   onClick={handleReset}
-                  className="flex-1 bg-neutral-950 hover:bg-neutral-900 text-neutral-300 border border-neutral-850 rounded py-2 font-mono uppercase tracking-wider text-[10px]"
+                  className="flex-1 bg-well hover:bg-well text-ink-2 border border-line rounded py-2 font-mono uppercase tracking-wider text-[10px]"
                 >
                   Create New Slip
                 </button>

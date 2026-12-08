@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Original full-res media (source for npm run media). Back these up elsewhere.
+/media/

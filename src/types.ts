@@ -12,8 +12,12 @@ export interface ExifData {
 export interface PhotoItem {
   id: string;
   title?: string;
-  category?: 'Portraits' | 'Landscapes' | 'Street' | 'Architecture';
-  imageUrl: string;
+  category?: string; // folder name under media/photos/
+  imageUrl: string; // full size, for the lightbox
+  thumbUrl?: string; // ~600px, for grids
+  mdUrl?: string; // ~1200px, for the home clothesline
+  width?: number;
+  height?: number;
   exif?: ExifData;
   description?: string;
 }

@@ -1,54 +1,90 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
+/* Theme = CSS variables on <html>; `.dark` flips them. index.html sets the class before paint. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-well: var(--well);
+  --color-paper: var(--paper);
 
   --color-leica-red: #e30613;
   --color-leica-darkred: #9e040d;
+
+  --ease-out-soft: cubic-bezier(.22, .8, .25, 1);
+}
+
+:root {
+  --bg: #ffffff;
+  --ink: #13120f;
+  --ink-2: #56534c;
+  --ink-3: #8e8a81;
+  --line: #e7e4dd;
+  --card: #ffffff;
+  --well: #f3f1ec;
+  --paper: #d8cfba;
+  --print-shadow: rgba(0, 0, 0, .5);
+  --wire: #6f6c66;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d0d0c;
+  --ink: #f2f0e9;
+  --ink-2: #b4b0a7;
+  --ink-3: #78746c;
+  --line: #2a2926;
+  --card: #151513;
+  --well: #1d1c1a;
+  --paper: #a89f8a;
+  --print-shadow: rgba(0, 0, 0, .85);
+  --wire: #8d8a83;
+  color-scheme: dark;
 }
 
 body {
-  background-color: #080808;
-  color: #e5e5e5;
+  background-color: var(--bg);
+  color: var(--ink);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  transition: background-color .5s var(--ease-out-soft), color .5s var(--ease-out-soft);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Hide canvas outline highlights on focus */
-canvas:focus {
-  outline: none;
+::selection {
+  background: var(--ink);
+  color: var(--bg);
 }
 
-/* Custom webkit scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #0d0d0d;
-}
-::-webkit-scrollbar-thumb {
-  background: #222222;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #e30613;
+/* Shared pill used by logo, counter, nav, settings */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--ink);
+  box-shadow: 0 6px 24px -12px rgba(0, 0, 0, .25);
 }
 
-/* Film grain subtle keyframe background if needed */
-@keyframes noise-anim {
-  0% { transform: translate(0,0) }
-  10% { transform: translate(-5%,-5%) }
-  20% { transform: translate(-10%,5%) }
-  30% { transform: translate(5%,-10%) }
-  40% { transform: translate(-5%,15%) }
-  50% { transform: translate(-10%,5%) }
-  60% { transform: translate(15%,-5%) }
-  70% { transform: translate(0,10%) }
-  80% { transform: translate(-15%,15%) }
-  90% { transform: translate(10%,5%) }
-  100% { transform: translate(5%,0) }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; }
 }
