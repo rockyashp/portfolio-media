@@ -16,8 +16,10 @@ const ASPECT = 1.3; // print width / height
 function rig(W: number, H: number) {
   const stack = W < H * 0.9; // phones / portrait windows
   return stack
-    ? { stack, size: 0.78, x0: 0.36, y0: 0.8, stepX: 0.2, stepY: -0.075, stepZ: 0.03 * W, openX: 0.5, openW: 0.9 }
-    : { stack, size: 0.4, x0: 0.33, y0: 0.93, stepX: 0.125, stepY: -0.15, stepZ: 0.029 * W, openX: 0.64, openW: 0.56 };
+    // persp > 1 flattens the 3D on narrow screens, where a width-based perspective is far too strong
+    ? { stack, size: 0.64, x0: 0.4, y0: 0.8, stepX: 0.19, stepY: -0.07, stepZ: 0.03 * W, openX: 0.5, openW: 0.9, persp: 2.2 }
+    // short landscape screens (phones on their side): start the line further right so it clears the title text
+    : { stack, size: 0.4, x0: H < 560 ? 0.56 : 0.33, y0: 0.93, stepX: 0.125, stepY: -0.15, stepZ: 0.029 * W, openX: 0.64, openW: 0.56, persp: 1 };
 }
 
 interface Props {
@@ -88,9 +90,10 @@ export default function Clothesline({ photos, onIndexChange }: Props) {
       }
       const j = k > 0 ? easeInOut(band(k, 0.05, 0.9)) : 0;
 
-      const pw = R.size * W, ph = pw / ASPECT;
+      // capped by height too, so short landscape screens (phones on their side) don't get prints taller than the view
+      const pw = Math.min(R.size * W, 0.72 * H * ASPECT), ph = pw / ASPECT;
       const fov = 87 + 5 * j;
-      const P = W / 2 / Math.tan((fov * DEG) / 2);
+      const P = (W / 2 / Math.tan((fov * DEG) / 2)) * R.persp;
       const ox = W * (0.5 + s.tiltX * 0.5 * 0.045 * (1 - j) + Math.sin(s.clock * 0.36) * 0.004);
       const oy = H * (0.42 + s.tiltY * 0.4 * 0.035 * (1 - j) + Math.cos(s.clock * 0.32) * 0.003);
       stage.style.perspective = `${P.toFixed(1)}px`;

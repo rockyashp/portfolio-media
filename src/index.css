@@ -65,20 +65,22 @@ body {
   color: var(--bg);
 }
 
-/* Shared pill used by logo, counter, nav, settings */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--card) 82%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: .14em;
-  color: var(--ink);
-  box-shadow: 0 6px 24px -12px rgba(0, 0, 0, .25);
+/* Shared pill used by logo, counter, nav, settings. In the components layer so utilities like `hidden` can override it. */
+@layer components {
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--card) 82%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--ink);
+    box-shadow: 0 6px 24px -12px rgba(0, 0, 0, .25);
+  }
 }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }

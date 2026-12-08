@@ -65,8 +65,8 @@ export default function App() {
           {view === 'main' && (
             <div className="fixed inset-0 overflow-hidden">
               <Clothesline photos={hero} onIndexChange={setHeroIndex} />
-              <div className="absolute left-5 top-20 sm:left-[80px] sm:top-[104px] pointer-events-none z-[2100]">
-                <HeadlineReveal text="Yash Patil" size="clamp(56px,8.4vw,170px)" />
+              <div className="absolute left-5 top-20 sm:left-[80px] sm:top-[clamp(92px,11vh,104px)] pointer-events-none z-[2100]">
+                <HeadlineReveal text="Yash Patil" size="clamp(48px,min(8.4vw,15vh),170px)" />
                 <div className="mt-5 sm:mt-6 h-px w-10 bg-line" />
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
@@ -76,15 +76,15 @@ export default function App() {
                 >
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">Freelance</p>
                   <p className="mt-2 text-[clamp(20px,1.6vw,28px)] leading-tight">Photographer, videographer &amp; cinematographer.</p>
-                  <p className="mt-3 text-[13px] leading-[1.6] text-ink-2 hidden sm:block">
+                  <p className="mt-3 text-[13px] leading-[1.6] text-ink-2 hidden sm:block [@media(max-height:520px)]:hidden">
                     Portraits, events, sports and candid moments, told in stills and in motion. Available for shoots, coverage and films.
                   </p>
-                  <p className="mt-3 text-[13px] leading-[1.6] text-ink-3 hidden sm:block">
+                  <p className="mt-3 text-[13px] leading-[1.6] text-ink-3 hidden sm:block [@media(max-height:520px)]:hidden">
                     Scroll or drag the line, click a print to look closer.
                   </p>
                 </motion.div>
               </div>
-              <div className="pill absolute right-5 top-5 sm:right-[60px] sm:top-[34px] h-10 px-4 text-[11px] tabular-nums z-[2100]">
+              <div className="pill absolute right-5 top-5 sm:right-[60px] sm:top-[34px] h-10 px-4 text-[11px] tabular-nums z-[2100] hidden sm:inline-flex">
                 {String(heroIndex + 1).padStart(2, '0')} — {String(hero.length).padStart(2, '0')}
               </div>
             </div>
@@ -118,6 +118,14 @@ export default function App() {
         </motion.main>
       </AnimatePresence>
 
+      {/* on scrolling pages, content fades out under the floating logo and nav instead of colliding with them */}
+      {(view === 'work' || view === 'about' || view === 'contact') && (
+        <>
+          <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 h-20 sm:h-28 bg-gradient-to-b from-bg via-bg/85 to-transparent z-[2900]" />
+          <div aria-hidden className="pointer-events-none fixed inset-x-0 bottom-0 h-24 sm:h-28 bg-gradient-to-t from-bg via-bg/85 to-transparent z-[2900]" />
+        </>
+      )}
+
       {/* chrome: logo, nav, theme — fixed over every view */}
       <motion.a
         href="#/main"
@@ -150,7 +158,7 @@ export default function App() {
       <motion.button
         onClick={toggleTheme}
         aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-        className="pill fixed left-5 bottom-20 sm:left-[60px] sm:bottom-[34px] h-11 pl-1.5 pr-4 gap-2.5 text-[11px] z-[3000] cursor-pointer"
+        className="pill fixed right-5 top-5 sm:right-auto sm:top-auto sm:left-[60px] sm:bottom-[34px] h-10 w-10 justify-center sm:w-auto sm:h-11 sm:justify-start sm:pl-1.5 sm:pr-4 gap-2.5 text-[11px] z-[3000] cursor-pointer"
         initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE, delay: 0.75 }}
       >
         <span className="w-8 h-8 rounded-full bg-ink text-bg grid place-items-center overflow-hidden">
@@ -164,7 +172,7 @@ export default function App() {
             </motion.span>
           </AnimatePresence>
         </span>
-        {dark ? 'Dark' : 'Light'}
+        <span className="hidden sm:inline">{dark ? 'Dark' : 'Light'}</span>
       </motion.button>
     </div>
     </MotionConfig>

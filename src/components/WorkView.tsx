@@ -169,7 +169,7 @@ function ShowAll({ total, expanded, onToggle }: { total: number; expanded: boole
 
 export default function WorkView() {
   const groups = usePhotoGroups();
-  const videoCols = useColumns([[1024, 4], [768, 3], [640, 2], [0, 1]]); // matches the films grid classes
+  const videoCols = useColumns([[1024, 4], [768, 3], [0, 2]]); // matches the films grid classes
   const photoCols = useColumns([[1280, 4], [768, 3], [0, 2]]); // matches the photo grid classes
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const toggle = (key: string) => {
@@ -205,7 +205,7 @@ export default function WorkView() {
 
       <section id="work-films" className="mt-16 scroll-mt-10">
         <SectionTitle kicker="Moving pictures" title="Films & reels" />
-      <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 lg:gap-10">
+      <div className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-8 lg:gap-10">
         {(expanded.films ? portfolioVideos : portfolioVideos.slice(0, videoCols * ROWS)).map((v, i) => (
           <VideoCard key={v.id} video={v} index={i} />
         ))}

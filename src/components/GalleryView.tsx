@@ -246,13 +246,13 @@ export default function GalleryView({ photos }: { photos: PhotoItem[] }) {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent" />
 
       {/* title column */}
-      <div ref={textRef} data-ui className="absolute left-5 top-20 sm:left-[60px] sm:top-[120px] w-[calc(100%-40px)] sm:w-[420px] pointer-events-auto">
-        <HeadlineReveal text="Gallery" size="clamp(56px,6.6vw,128px)" />
+      <div ref={textRef} data-ui className="absolute left-5 top-20 sm:left-[60px] sm:top-[clamp(92px,12vh,120px)] w-[calc(100%-40px)] sm:w-[420px] pointer-events-auto">
+        <HeadlineReveal text="Gallery" size="clamp(48px,min(6.6vw,13vh),128px)" />
         <div className="mt-5 sm:mt-7 h-px w-10 bg-line" />
-        <p className="mt-4 sm:mt-6 max-w-[340px] text-[13px] leading-[1.6] text-ink-3 hidden sm:block">
+        <p className="mt-4 sm:mt-6 max-w-[340px] text-[13px] leading-[1.6] text-ink-3 hidden sm:block [@media(max-height:520px)]:hidden">
           Portraits, events, sports and the frames in between, laid out on the table. Drag to move it, hover to lift a print, click to look closer.
         </p>
-        <div className="mt-4 sm:mt-6 hidden sm:flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">
+        <div className="mt-4 sm:mt-6 hidden sm:flex [@media(max-height:520px)]:hidden items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-3">
           <span className="h-px w-6 bg-line" /> Drag to explore
         </div>
         <div className="mt-4 sm:mt-6 flex gap-2 overflow-x-auto sm:flex-wrap pb-1 -mx-1 px-1">
@@ -274,7 +274,7 @@ export default function GalleryView({ photos }: { photos: PhotoItem[] }) {
       </div>
 
       {/* counter + zoom */}
-      <div data-ui className="pill absolute right-5 top-5 sm:right-[60px] sm:top-[34px] h-10 px-4 text-[11px]">
+      <div data-ui className="pill absolute right-5 top-5 sm:right-[60px] sm:top-[34px] h-10 px-4 text-[11px] hidden sm:inline-flex">
         {items.length} Frames
       </div>
       <div data-ui className="pill absolute right-5 bottom-24 sm:right-[60px] sm:bottom-[34px] h-10 text-[11px] hidden sm:inline-flex">
