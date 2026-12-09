@@ -13,20 +13,28 @@ interface TimelineItem {
 export default function ExperienceSection() {
   const experiences: TimelineItem[] = [
     {
+      year: "December 2026 — Present",
+      role: "Social Media Intern",
+      organization: "The Viral Fever",
+      location: "Mumbai, India",
+      description: "Planning social media content for TVF and managing its social media channels.",
+      type: 'agency'
+    },
+    {
       year: "2026 — PRESENT",
+      role: "VCC Media Lead",
+      organization: "Vidyalankar Institute of Technology",
+      location: "Mumbai, India",
+      description: "Directing event coverage, live visual streaming systems, and promotional media teasers for student community initiatives.",
+      type: 'campus'
+    },
+    {
+      year: "June 2026 — August 2026",
       role: "Media Agency Professional",
       organization: "Crewfluence",
       location: "Mumbai, India",
       description: "Executing digital media production, brand strategy, and collaborative content creation projects.",
       type: 'agency'
-    },
-    {
-      year: "July 2025 — August 2025",
-      role: "Dell Student Content Ambassador",
-      organization: "Dell Technologies",
-      location: "Mumbai, India",
-      description: "Representing Dell on campus, driving digital product storytelling, and organizing interactive tech events.",
-      type: 'ambassador'
     },
     {
       year: "2025 — 2026",
@@ -45,12 +53,12 @@ export default function ExperienceSection() {
       type: 'campus'
     },
     {
-      year: "2025 — PRESENT",
-      role: "VCC Media Lead",
-      organization: "Vidyalankar Institute of Technology",
+      year: "July 2025 — August 2025",
+      role: "Dell Student Content Ambassador",
+      organization: "Dell Technologies",
       location: "Mumbai, India",
-      description: "Directing event coverage, live visual streaming systems, and promotional media teasers for student community initiatives.",
-      type: 'campus'
+      description: "Representing Dell on campus, driving digital product storytelling, and organizing interactive tech events.",
+      type: 'ambassador'
     }
   ];
 

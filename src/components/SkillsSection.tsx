@@ -8,24 +8,30 @@ interface SkillItem {
 }
 
 export default function SkillsSection() {
-    const photoSkills: SkillItem[] = [
-      {
-        name: "Adobe Lightroom",
-        category: "RAW Development & Precision Color Grading",
-        logoUrl: "/logo/adobe-lightroom-seeklogo.svg",
-        borderColor: "border-sky-900/30 hover:border-sky-500/50"
-      },
+  const photoSkills: SkillItem[] = [
+    {
+      name: "Adobe Lightroom",
+      category: "RAW Development & Precision Color Grading",
+      logoUrl: "/logo/adobe-lightroom-seeklogo.svg",
+      borderColor: "border-sky-900/30 hover:border-sky-500/50"
+    },
     {
       name: "Premiere Pro",
       category: "High-End Video Editing & Storytelling",
-        logoUrl: "/logo/adobe-premiere-seeklogo.svg",
+      logoUrl: "/logo/adobe-premiere-seeklogo.svg",
       borderColor: "border-purple-900/30 hover:border-purple-500/50"
     },
     {
       name: "DaVinci Resolve",
       category: "Cinematic Color Science & Color Correction",
-        logoUrl: "/logo/davinci-resolve-seeklogo.png",
+      logoUrl: "/logo/davinci-resolve-seeklogo.png",
       borderColor: "border-amber-900/30 hover:border-amber-500/50"
+    },
+    {
+      name: "Canva",
+      category: "Social Media Graphics & Visual Design",
+      logoUrl: "/logo/canva.webp",
+      borderColor: "border-cyan-900/30 hover:border-cyan-500/50"
     }
   ];
 
@@ -41,7 +47,7 @@ export default function SkillsSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {photoSkills.map((skill, index) => (
             <div
               key={index}
