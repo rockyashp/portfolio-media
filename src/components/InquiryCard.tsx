@@ -27,9 +27,11 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [dateError, setDateError] = useState<string | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
   const [receiptNumber] = useState(() => {
     const randomNum = Math.floor(1000 + Math.random() * 9000);
-    return `LEICA-RC-2026-${randomNum}`;
+    return `YP-${new Date().getFullYear()}-${randomNum}`;
   });
 
   const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -52,12 +54,14 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      alert('Please fill out all required fields.');
+    // `required` lets whitespace-only values through, so check trimmed values too
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setFormError('Please fill out all required fields.');
       return;
     }
+    setFormError(null);
 
     if (formData.date) {
       const today = new Date();
@@ -75,8 +79,35 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
       return;
     }
     
-    // Simulate submission to Leica Labs
-    setIsSubmitted(true);
+    const formId = import.meta.env.VITE_FORMSPREE_ID;
+    if (!formId) {
+      setFormError('The form is not set up yet. Please reach out on Instagram instead.');
+      return;
+    }
+
+    setSending(true);
+    try {
+      const res = await fetch(`https://formspree.io/f/${formId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `New ${formData.category} enquiry from ${formData.name}`,
+          name: formData.name,
+          email: formData.email,
+          category: formData.category,
+          date: formData.date || 'Not specified',
+          message: formData.message,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(data?.errors?.[0]?.message || `HTTP ${res.status}`);
+      setIsSubmitted(true);
+    } catch {
+      // keep what they typed so they can retry
+      setFormError('Could not send your message. Please try again, or reach out on Instagram.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleReset = () => {
@@ -88,6 +119,7 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
       message: '',
     });
     setDateError(null);
+    setFormError(null);
     setIsSubmitted(false);
   };
 
@@ -174,9 +206,10 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
                     className="w-full bg-bg border border-line rounded px-3 py-2 text-ink focus:border-leica-red focus:outline-none transition-colors duration-200"
                   >
                     <option value="Portraits">Portraits</option>
-                    <option value="Landscapes">Landscapes</option>
-                    <option value="Street">Street</option>
-                    <option value="Architecture">Architecture</option>
+                    <option value="Events">Events</option>
+                    <option value="Sports">Sports</option>
+                    <option value="Candids">Candids</option>
+                    <option value="Film / Video">Film / Video</option>
                     <option value="General Inquiry">General Inquiry</option>
                   </select>
                 </div>
@@ -207,14 +240,14 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
               {/* Message Details */}
               <div className="space-y-1">
                 <label className="block text-[10px] uppercase font-bold text-ink-2">
-                  Chemical Booking / Project Details *
+                  Project Details *
                 </label>
                 <div className="relative">
                   <MessageSquare className="absolute left-3 top-2.5 w-4 h-4 text-ink-3" />
                   <textarea
                     required
                     rows={4}
-                    placeholder="Describe your creative project vision or specific print requests..."
+                    placeholder="Tell me about the shoot: what, where, and roughly how long..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full bg-bg border border-line rounded px-3 py-2 pl-9 text-ink focus:border-leica-red focus:outline-none transition-colors duration-200 resize-none"
@@ -222,13 +255,18 @@ export default function InquiryCard({ prefilledCategory, prefilledMessage }: Inq
                 </div>
               </div>
 
-              {/* Submit Laboratory Order Button */}
+              {formError && (
+                <p role="alert" className="text-[10px] text-leica-red font-mono">{formError}</p>
+              )}
+
+              {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full bg-well hover:bg-leica-red text-ink hover:text-white border border-line hover:border-leica-red rounded py-3 mt-4 flex items-center justify-center gap-2 font-mono uppercase tracking-widest font-semibold transition-all duration-300"
+                disabled={sending}
+                className="w-full disabled:opacity-60 disabled:pointer-events-none bg-well hover:bg-leica-red text-ink hover:text-white border border-line hover:border-leica-red rounded py-3 mt-4 flex items-center justify-center gap-2 font-mono uppercase tracking-widest font-semibold transition-all duration-300"
               >
                 <ClipboardCheck className="w-4 h-4" />
-                Submit
+                {sending ? 'Sending…' : 'Submit'}
               </button>
             </form>
           ) : (

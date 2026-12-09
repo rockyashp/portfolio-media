@@ -40,6 +40,84 @@ I photograph portraits, events, sports and candid moments, and I make short film
 Open to photography, film and social media projects.
 
 - Instagram: [@me_n_yashp](https://www.instagram.com/me_n_yashp/)
+- Or use the contact form on the site.
+
+---
+
+## About this site
+
+A single-page portfolio built with React 19, Vite, Tailwind CSS 4 and Motion.
+
+| Page | What it shows |
+| --- | --- |
+| `#/main` | Hero: prints hanging on a clothesline. Scroll, drag or use the arrow keys; click or press Enter to open a print. |
+| `#/work` | Films and photo sets, grouped by category. |
+| `#/gallery` | Every photo scattered on a table, with zoom and a full-screen viewer. |
+| `#/about` | Bio, experience and skills. |
+| `#/contact` | Enquiry form (sent through Formspree) and Instagram link. |
+
+Light and dark themes follow the visitor's OS until they pick one with the toggle. Animations are reduced when the OS asks for reduced motion.
+
+### Run it locally
+
+Requires Node.js 20.11 or newer.
+
+```bash
+npm install
+cp .env.example .env   # then fill in VITE_FORMSPREE_ID (see below)
+npm run dev            # http://localhost:4000
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server on port 4000 |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Type-check with TypeScript |
+| `npm run media` | Rebuild web images from the originals in `media/` |
+| `npx tsx scripts/check-layout.ts` | Self-check for the gallery layout |
+
+### Contact form
+
+The form posts to [Formspree](https://formspree.io). Set the form ID (the part after `/f/` in your form's endpoint) in `.env`:
+
+```
+VITE_FORMSPREE_ID=xyzabcde
+```
+
+Vite builds the ID into the site, so set the same variable on your host (Vercel, Netlify, etc.) and redeploy. Without it, the form tells visitors it isn't set up yet and points them to Instagram. The ID is not secret: it is visible in any Formspree form.
+
+### Adding photos and video covers
+
+Original full-size files live in `media/`. That folder is git-ignored, so keep your own backup.
+
+```
+media/
+  photos/<Category>/*.jpg   # folder name becomes the photo's category ("Uncategorized" gets no label)
+  covers/*.png              # video cover images
+```
+
+Run `npm run media` after adding, removing or renaming files. It:
+
+- writes three WebP sizes per photo to `public/media/` (`thumb` 600px for grids, `md` 1200px for the hero, `full` 2000px for the viewer),
+- fixes rotation from EXIF and strips EXIF data, including GPS location,
+- skips files that haven't changed and deletes outputs whose original is gone,
+- regenerates `src/media-manifest.json`, which the site reads. Don't edit that file by hand.
+
+### Project layout
+
+```
+src/
+  App.tsx              # routing (URL hash), theme, nav, hero and contact pages
+  components/          # Clothesline, WorkView, GalleryView, AboutView, InquiryCard, ...
+  data.ts              # photos and covers, loaded from media-manifest.json
+  tableLayout.ts       # gallery table layout
+  index.css            # theme colours (CSS variables) and shared styles
+scripts/
+  build-media.mjs      # npm run media
+  check-layout.ts      # layout self-check
+public/                # favicons, logos and generated media
+```
 
 ---
 

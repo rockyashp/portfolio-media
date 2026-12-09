@@ -99,7 +99,7 @@ export default function App() {
               <div className="mt-7 h-px w-10 bg-line" />
               <Reveal delay={0.3}>
                 <p className="mt-6 max-w-[460px] text-[15px] leading-[1.7] text-ink-2 font-light">
-                  Send a message to inquire about prints, organize photoshoot sessions, or collaborate on architectural/creative projects.
+                  Send a message to book a portrait session, event or sports coverage, or to collaborate on a film.
                 </p>
                 <a
                   href="https://www.instagram.com/me_n_yashp/"
